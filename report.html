@@ -1,128 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#087747"><meta name="description" content="HYSACAM Kumba Tracker helps residents find waste collection points and follow community cleaning activity."><title>Reports | HYSACAM Kumba Tracker</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>(function(){var s="pending";try{var c=JSON.parse(localStorage.getItem("hysacam-auth-cache")||"null");if(c&&c.a===1)s="yes"}catch(e){}document.documentElement.className+=" auth-"+s})();</script><link rel="preload" as="image" href="images/report-1.jpg" fetchpriority="high"><link rel="stylesheet" href="css/style.css?v=5b2ca3b6"><link rel="stylesheet" href="css/app.css?v=6f283627"><link rel="stylesheet" href="css/report-extras.css?v=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#087747"><meta name="description" content="HYSACAM Kumba Tracker helps residents find waste collection points and follow community cleaning activity."><title>Reports | HYSACAM Kumba Tracker</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script>(function(){var s="pending";try{var c=JSON.parse(localStorage.getItem("hysacam-auth-cache")||"null");if(c&&c.a===1)s="yes"}catch(e){}document.documentElement.className+=" auth-"+s})();</script><link rel="preload" as="image" href="images/report-1.jpg" fetchpriority="high"><link rel="stylesheet" href="css/style.css?v=5b2ca3b6"><link rel="stylesheet" href="css/app.css?v=6f283627"><link rel="stylesheet" href="css/report-extras.css?v=1"><link rel="stylesheet" href="css/report-form-pro.css?v=2">
 <style>
 /* "Track Your Reports" is static content: it must paint immediately, never wait for scripts or animations */
 .track-card{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;transition:none!important;content-visibility:visible!important;min-height:210px}
 /* Signed-in layout placeholder so nothing jumps when "Your Reports" arrives */
 .skel-yes{display:none}
 html.auth-yes .skel-yes{display:block}
-</style>
-<style id="report-form-pro">
-/* ===== Submit a waste issue: professional form =====
-   Load AFTER report-extras.css:
-   <link rel="stylesheet" href="css/report-form-pro.css?v=1">            */
-
-#resident-report-form.report-form{
-  margin:18px 14px 28px;padding:0;overflow:hidden;
-  background:#fff;border:1px solid #dcebe2;border-radius:24px;
-  box-shadow:0 22px 50px -26px rgba(6,60,40,.45);
-}
-
-/* Header band */
-.rf-head{
-  display:flex;align-items:center;gap:14px;
-  padding:22px 20px 18px;
-  background:linear-gradient(135deg,#0b7a45 0%,#064e35 100%);color:#fff;
-}
-.rf-head-ico{
-  flex:0 0 48px;width:48px;height:48px;border-radius:14px;
-  display:grid;place-items:center;background:rgba(255,255,255,.16);
-  border:1px solid rgba(255,255,255,.3);
-}
-.rf-head-ico svg{width:26px;height:26px;stroke:#fff;fill:none}
-.rf-head h3{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.4px;color:#fff}
-.rf-head p{margin:4px 0 0;font-size:13px;line-height:1.4;color:#d7f2e1}
-#resident-report-form .rf-head .hint{color:#d7f2e1}
-
-/* Body padding (progress bar, banners and grid all sit inside) */
-#resident-report-form>.form-progress,
-#resident-report-form>.draft-banner,
-#resident-report-form>.net-banner,
-#resident-report-form>.report-form-grid,
-#resident-report-form>.rf-privacy,
-#resident-report-form>.auth-message{margin-left:20px;margin-right:20px}
-#resident-report-form>.form-progress{margin-top:16px}
-#resident-report-form>.report-form-grid{margin-top:8px;margin-bottom:6px}
-
-/* Required note: readable (was nearly invisible light green) */
-#resident-report-form .rf-required{margin:16px 20px 0;font-size:12.5px;color:#5b6b63}
-#resident-report-form .rf-required b{color:#c0392b}
-
-/* Section headings */
-.rf-section{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding-top:16px;border-top:1px solid #edf2ee}
-.rf-section:first-child{border-top:0;padding-top:6px;margin-top:4px}
-.rf-step{
-  flex:0 0 28px;width:28px;height:28px;border-radius:50%;
-  display:grid;place-items:center;background:#e3f4ea;color:#087747;
-  font-size:13px;font-weight:800;
-}
-.rf-section b{display:block;font-size:15px;color:#12372a}
-.rf-section small{display:block;margin-top:1px;font-size:12px;color:#6b7c74}
-
-/* Fields */
-#resident-report-form .report-form-grid{gap:16px 14px;margin:8px 0}
-#resident-report-form .report-form-grid label{
-  display:grid;gap:7px;font-size:13.5px;font-weight:700;color:#1f3a2d;
-}
-#resident-report-form .report-form-grid label em{
-  font-style:normal;font-weight:600;color:#7a897f;font-size:12px;margin-left:4px;
-}
-#resident-report-form input:not([type=file]),
-#resident-report-form select,
-#resident-report-form textarea{
-  width:100%;min-height:52px;padding:0 15px;
-  border:1.5px solid #d5e3da;border-radius:14px;background:#fbfdfb;
-  font:inherit;font-size:16px;font-weight:500;color:#17231d;
-  transition:border-color .18s,box-shadow .18s,background .18s;
-}
-#resident-report-form textarea{min-height:120px;padding:13px 15px;line-height:1.5;resize:vertical}
-#resident-report-form select{
-  -webkit-appearance:none;appearance:none;padding-right:44px;
-  background:#fbfdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087747' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px;
-}
-#resident-report-form ::placeholder{color:#9aa8a0;font-weight:500}
-#resident-report-form input:not([type=file]):focus,
-#resident-report-form select:focus,
-#resident-report-form textarea:focus{
-  outline:none;border-color:#087747;background:#fff;box-shadow:0 0 0 4px rgba(8,119,71,.13);
-}
-#resident-report-form :user-invalid{border-color:#d9534f;box-shadow:0 0 0 4px rgba(217,83,79,.1)}
-
-/* Photo picker */
-#resident-report-form input[type=file]{
-  width:100%;padding:14px;border:1.5px dashed #9ccdb0;border-radius:14px;
-  background:#f4fbf7;color:#4b5d54;font:inherit;font-size:14px;cursor:pointer;
-}
-#resident-report-form input[type=file]::file-selector-button{
-  margin-right:12px;padding:10px 16px;border:0;border-radius:10px;
-  background:#087747;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
-}
-#resident-report-form .rf-note{display:block;margin-top:-2px;font-size:12px;font-weight:500;color:#7a897f}
-
-/* Submit */
-#resident-report-form .button[type=submit]{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  width:calc(100% - 40px);min-height:58px;margin:12px 20px 0;
-  border:0;border-radius:16px;font-size:17px;font-weight:800;color:#fff;
-  background:linear-gradient(135deg,#1fbf63 0%,#087747 60%,#06603a 100%);
-  box-shadow:0 12px 24px -10px rgba(8,119,71,.6);
-}
-#resident-report-form .button[type=submit] svg{width:20px;height:20px;stroke:#fff;fill:none}
-#resident-report-form .button[type=submit]:active{transform:scale(.985)}
-#resident-report-form .button[type=submit]:disabled{opacity:.7;cursor:wait}
-.rf-privacy{
-  display:flex;align-items:flex-start;gap:8px;margin-top:14px;margin-bottom:0;
-  font-size:12px;line-height:1.5;color:#6b7c74;
-}
-.rf-privacy svg{flex:0 0 16px;width:16px;height:16px;margin-top:1px;stroke:#087747}
-#resident-report-form .auth-message{margin-top:10px;margin-bottom:20px;min-height:0;font-size:13px;text-align:center}
-#resident-report-form .rf-privacy{margin-bottom:0}
-#resident-report-form{padding-bottom:4px}
-
-@media(max-width:650px){
-  #resident-report-form .report-form-grid{grid-template-columns:1fr}
-  #resident-report-form .report-form-grid .wide{grid-column:auto}
-}
-
 </style></head><body id="top" class="is-inner">
 <header class="topbar">
   <a class="back-btn" href="index.html" aria-label="Back" onclick="if(history.length>1&&document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="m15 6-6 6 6 6"/></svg></a><h1 class="mobile-title">Reports</h1>
@@ -236,6 +118,8 @@ html.auth-yes .skel-yes{display:block}
 <div id="resident-my-reports" hidden><div class="sec-head"><h2>Your Reports</h2><button class="link-btn" id="refresh-my-reports" type="button">Refresh</button></div><div id="my-reports-list"></div>
 <div class="stats-card"><h3><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M5 20v-8M12 20V5M19 20v-6"/></svg>Report Statistics</h3><div class="stats-row"><div><b id="stat-total">–</b><span>Total</span></div><div><b id="stat-pending">–</b><span>Pending</span></div><div><b id="stat-resolved">–</b><span>Resolved</span></div><div><b id="stat-closed">–</b><span>Closed</span></div></div></div></div>
 <div class="track-card"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M30 80c0-22 14-34 34-30-4 22-16 32-34 30z" fill="#bfe6cc"/><path d="M170 80c0-22-14-34-34-30 4 22 16 32 34 30z" fill="#bfe6cc"/><rect x="68" y="8" width="64" height="82" rx="8" fill="#fff" stroke="#6b7c8a" stroke-width="3"/><path d="M80 28h40M80 40h40M80 52h24" stroke="#9aa9b4" stroke-width="4" stroke-linecap="round"/><circle cx="118" cy="72" r="17" fill="#16a34a"/><path d="m109 72 7 7 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Track Your Reports</h3><p>Keep an eye on the status of your submitted reports</p></div><div class="submit-zone"><p class="sz-label">Ready to report?</p><button id="open-report-form" class="submit-big" type="button"><span class="sb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7z"/><path d="m10 13 11-10"/></svg></span><span class="sb-text"><b>Submit a Report</b><small>Tell HYSACAM where the problem is</small></span><span class="sb-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+
+<!-- SUBMIT A WASTE ISSUE (redesigned) -->
 <form id="resident-report-form" class="report-form panel" hidden novalidate>
   <div class="rf-head">
     <span class="rf-head-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></span>
@@ -245,11 +129,19 @@ html.auth-yes .skel-yes{display:block}
     </div>
   </div>
 
+  <div class="rf-assure">
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Takes about a minute</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Get a reference code</span>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Track every update</span>
+  </div>
+
   <p class="rf-required"><b>*</b> Required fields. An accurate location helps the team find the problem faster</p>
 
   <div class="report-form-grid">
+
+    <!-- 1 -->
     <div class="rf-section wide"><span class="rf-step">1</span><div><b>What is the problem?</b><small>Choose the closest issue type</small></div></div>
-    <label class="wide">Issue type *
+    <label class="wide">Issue type<span class="req">*</span>
       <select name="issue_type" required>
         <option value="">Choose an issue</option>
         <option>Overflowing dustbin</option>
@@ -260,34 +152,58 @@ html.auth-yes .skel-yes{display:block}
       </select>
     </label>
 
+    <!-- 2 -->
     <div class="rf-section wide"><span class="rf-step">2</span><div><b>Where is it?</b><small>Give the area and the exact spot</small></div></div>
-    <label>Area in Kumba *
-      <input name="area" required maxlength="100" placeholder="e.g. Fiango, Mbonge Road" autocomplete="off">
+    <label>Area in Kumba<span class="req">*</span>
+      <span class="rf-input has-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <input name="area" required maxlength="100" placeholder="e.g. Fiango, Mbonge Road" autocomplete="off" autocapitalize="words">
+      </span>
     </label>
-    <label>Specific location *
-      <input name="location_description" required maxlength="150" placeholder="Street, landmark or building" autocomplete="off">
+    <label>Specific location<span class="req">*</span>
+      <span class="rf-input has-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+        <input name="location_description" required maxlength="150" placeholder="Street, landmark or building" autocomplete="off" autocapitalize="sentences">
+      </span>
+    </label>
+    <p class="rf-help tip wide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>A nearby landmark such as a school, church, market or junction is the fastest way for the team to find the spot</p>
+
+    <!-- 3 -->
+    <div class="rf-section wide"><span class="rf-step">3</span><div><b>Tell us more</b><small>Describe what you see</small></div></div>
+    <label class="wide">Description<span class="req">*</span>
+      <textarea name="description" required maxlength="800" rows="4" placeholder="How big is the problem and how long has it been there? Is it blocking the road or a drain?"></textarea>
     </label>
 
-    <div class="rf-section wide"><span class="rf-step">3</span><div><b>Tell us more</b><small>Describe what you see</small></div></div>
-    <label class="wide">Description *
-      <textarea name="description" required maxlength="800" rows="4" placeholder="Describe the issue: how big is it and how long has it been there?"></textarea>
-    </label>
-    <label class="wide">Photo <em>(optional)</em>
-      <input type="file" id="report-photo" accept="image/*">
-      <span class="rf-note">For now the photo is only previewed here and is not sent with your report</span>
+    <!-- 4 -->
+    <div class="rf-section wide"><span class="rf-step">4</span><div><b>Extras</b><small>Optional, but they help us respond</small></div></div>
+    <div class="rf-field wide">
+      <span>Photo <em>(optional)</em></span>
+      <label class="rf-drop" for="report-photo">
+        <span class="rf-drop-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+        <span><b>Tap to add a photo</b><small>Take a picture or choose one from your gallery</small></span>
+        <input type="file" id="report-photo" accept="image/*">
+      </label>
+      <span class="rf-help">For now the photo is only previewed here and is not sent with your report</span>
       <img id="report-photo-preview" class="photo-preview" alt="Preview of the selected photo" hidden>
-    </label>
+    </div>
     <label class="wide">Contact phone <em>(optional)</em>
-      <input name="phone" type="tel" inputmode="tel" maxlength="40" placeholder="So the team can reach you if needed" autocomplete="tel">
+      <span class="rf-input has-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <input name="phone" type="tel" inputmode="tel" maxlength="40" placeholder="So the team can reach you if needed" autocomplete="tel">
+      </span>
     </label>
   </div>
 
-  <button class="button" type="submit" id="submit-resident-report">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7z"/><path d="m10 13 11-10"/></svg>Submit report
-  </button>
+  <div class="rf-submit-bar">
+    <button class="button" type="submit" id="submit-resident-report">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 7z"/><path d="m10 13 11-10"/></svg>Submit report
+    </button>
+  </div>
   <p class="rf-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your report is linked to your account and shared only with the HYSACAM team</p>
   <p id="resident-report-message" class="auth-message" role="status" aria-live="polite"></p>
 </form>
+<!-- END SUBMIT A WASTE ISSUE -->
+
 </div></div></main><footer class="site-footer"><span>© HYSACAM Kumba Tracker</span><a href="index.html">Back to top ↑</a></footer>
 <aside id="notification-panel" class="notification-panel" hidden aria-label="Notifications"><div class="notification-head"><div><span class="eyebrow">LATEST UPDATES</span><h3>Notifications</h3></div><button id="notification-close" type="button" aria-label="Close notifications">×</button></div><div id="notification-list" class="notification-list"><p class="notification-empty">Loading your latest updates…</p></div><p class="notification-foot">Updates are based on records available to your signed-in account</p></aside>
 <nav class="app-tabbar" aria-label="Primary"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="map.html"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Map</span></a><a href="report.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" ><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span>Reports</span></a><a href="directory.html" aria-label="Directory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5a3.5 3.5 0 0 1 7 0"/></svg><span>Directory</span></a><a href="settings.html"><svg viewBox="0 0 24 24" aria-hidden="true" ><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Settings</span></a></nav>
