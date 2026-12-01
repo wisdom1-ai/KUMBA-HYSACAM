@@ -1,0 +1,158 @@
+/* ===== Submit a waste issue: professional form v2 =====
+   Replace the inline <style id="report-form-pro"> block with:
+   <link rel="stylesheet" href="css/report-form-pro.css?v=2">
+   Keep it AFTER report-extras.css. */
+
+#resident-report-form.report-form{
+  margin:18px 14px 28px;padding:0;overflow:hidden;
+  background:#fff;border:1px solid #dcebe2;border-radius:24px;
+  box-shadow:0 22px 50px -26px rgba(6,60,40,.45);
+}
+
+/* ---------- Header ---------- */
+.rf-head{
+  position:relative;display:flex;align-items:center;gap:14px;
+  padding:22px 20px 20px;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,#16a05a 0%,rgba(22,160,90,0) 55%),linear-gradient(135deg,#0b7a45 0%,#064e35 100%);
+}
+.rf-head-ico{
+  flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+}
+.rf-head-ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rf-head h3{margin:0;font-size:21px;line-height:1.2;letter-spacing:-.4px;color:#fff}
+.rf-head p{margin:4px 0 0;font-size:13px;line-height:1.4;color:#d7f2e1}
+
+/* Reassurance strip under the header */
+.rf-assure{
+  display:flex;flex-wrap:wrap;gap:6px 14px;padding:11px 20px;
+  background:#f1f8f4;border-bottom:1px solid #e3efe8;
+  font-size:12px;font-weight:700;color:#12372a;
+}
+.rf-assure span{display:inline-flex;align-items:center;gap:6px}
+.rf-assure svg{width:14px;height:14px;stroke:#087747;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Body spacing ---------- */
+#resident-report-form>.form-progress,
+#resident-report-form>.draft-banner,
+#resident-report-form>.net-banner,
+#resident-report-form>.report-form-grid,
+#resident-report-form>.rf-privacy,
+#resident-report-form>.auth-message{margin-left:20px;margin-right:20px}
+#resident-report-form>.form-progress{margin-top:16px}
+#resident-report-form .rf-required{margin:14px 20px 0;font-size:12.5px;color:#5b6b63}
+#resident-report-form .rf-required b{color:#c0392b}
+
+/* ---------- Sections ---------- */
+#resident-report-form .report-form-grid{gap:16px 14px;margin-top:6px;margin-bottom:6px}
+.rf-section{
+  display:flex;align-items:center;gap:12px;margin:12px 0 0;padding-top:18px;
+  border-top:1px solid #edf2ee;
+}
+.rf-section:first-child{border-top:0;padding-top:6px;margin-top:2px}
+.rf-step{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#16a34a,#087747);color:#fff;font-size:13px;font-weight:800;
+  box-shadow:0 6px 12px -4px rgba(8,119,71,.5);
+}
+.rf-section b{display:block;font-size:15px;color:#12372a}
+.rf-section small{display:block;margin-top:1px;font-size:12px;color:#6b7c74}
+
+/* ---------- Fields ---------- */
+#resident-report-form .report-form-grid label,
+#resident-report-form .rf-field{
+  display:grid;gap:7px;font-size:13.5px;font-weight:700;color:#1f3a2d;
+}
+.req{color:#c0392b;margin-left:2px}
+#resident-report-form label em{font-style:normal;font-weight:600;color:#7a897f;font-size:12px;margin-left:4px}
+
+.rf-input{position:relative;display:block}
+.rf-input>svg{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;stroke:#7fa592;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none;transition:stroke .18s;
+}
+.rf-input:focus-within>svg{stroke:#087747}
+.rf-input.has-ico input{padding-left:42px}
+
+#resident-report-form input:not([type=file]),
+#resident-report-form select,
+#resident-report-form textarea{
+  width:100%;box-sizing:border-box;min-height:52px;padding:0 15px;
+  border:1.5px solid #d5e3da;border-radius:14px;background:#fbfdfb;
+  font:inherit;font-size:16px;font-weight:500;color:#17231d;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+#resident-report-form textarea{min-height:124px;padding:13px 15px;line-height:1.5;resize:vertical}
+#resident-report-form select{
+  -webkit-appearance:none;appearance:none;padding-right:44px;
+  background:#fbfdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23087747' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px;
+}
+#resident-report-form ::placeholder{color:#9aa8a0;font-weight:500}
+#resident-report-form input:not([type=file]):hover,
+#resident-report-form select:hover,
+#resident-report-form textarea:hover{border-color:#b8d3c3}
+#resident-report-form input:not([type=file]):focus,
+#resident-report-form select:focus,
+#resident-report-form textarea:focus{
+  outline:none;border-color:#087747;background:#fff;box-shadow:0 0 0 4px rgba(8,119,71,.13);
+}
+/* Only show errors after the person has interacted */
+#resident-report-form :user-invalid{border-color:#d9534f;background:#fffafa;box-shadow:0 0 0 4px rgba(217,83,79,.1)}
+
+.rf-help{font-size:12px;font-weight:500;color:#7a897f;line-height:1.4}
+.rf-help.tip{
+  display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border-radius:12px;
+  background:#f4fbf7;border:1px solid #dcebe2;color:#4b5d54;
+}
+.rf-help.tip svg{flex:0 0 15px;width:15px;height:15px;margin-top:1px;stroke:#087747;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Photo dropzone ---------- */
+.rf-drop{
+  position:relative;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;
+  border:1.5px dashed #9ccdb0;border-radius:16px;background:#f4fbf7;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.rf-drop:hover{background:#ecf8f1;border-color:#087747}
+.rf-drop:active{transform:scale(.99)}
+.rf-drop:focus-within{border-color:#087747;box-shadow:0 0 0 4px rgba(8,119,71,.13)}
+.rf-drop input[type=file]{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;padding:0;border:0;
+}
+.rf-drop-ico{
+  flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:#dff3e7;
+}
+.rf-drop-ico svg{width:24px;height:24px;stroke:#087747;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rf-drop b{display:block;font-size:14px;color:#12372a}
+.rf-drop small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#6b7c74}
+
+/* ---------- Submit ---------- */
+.rf-submit-bar{margin:14px 0 0;padding:12px 20px 0}
+#resident-report-form .button[type=submit]{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:58px;margin:0;border:0;border-radius:16px;
+  font-size:17px;font-weight:800;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#1fbf63 0%,#087747 60%,#06603a 100%);
+  box-shadow:0 12px 24px -10px rgba(8,119,71,.6);
+  transition:transform .15s,box-shadow .2s,opacity .2s;
+}
+#resident-report-form .button[type=submit] svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#resident-report-form .button[type=submit]:hover{box-shadow:0 16px 28px -10px rgba(8,119,71,.7)}
+#resident-report-form .button[type=submit]:active{transform:scale(.985)}
+#resident-report-form .button[type=submit]:disabled{opacity:.7;cursor:wait}
+
+.rf-privacy{
+  display:flex;align-items:flex-start;gap:8px;margin-top:14px;margin-bottom:0;
+  font-size:12px;line-height:1.5;color:#6b7c74;
+}
+.rf-privacy svg{flex:0 0 16px;width:16px;height:16px;margin-top:1px;stroke:#087747;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#resident-report-form .auth-message{margin-top:10px;margin-bottom:20px;min-height:0;font-size:13px;text-align:center}
+
+@media(max-width:650px){
+  #resident-report-form .report-form-grid{grid-template-columns:1fr}
+  #resident-report-form .report-form-grid .wide{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .rf-drop,#resident-report-form .button[type=submit]{transition:none}
+}
